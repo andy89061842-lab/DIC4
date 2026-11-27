@@ -1,0 +1,54 @@
+
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{cite}
+\title{Performance Analysis of Digital Modulation Schemes over AWGN and Rayleigh Fading Channels}
+\author{\IEEEauthorblockN{Student Author}
+\IEEEauthorblockA{Department of Electrical Engineering\\Taiwan\\Email: student@example.com}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper reviews and compares the bit-error-rate (BER) behavior of coherent BPSK, QPSK, and Gray-coded square 16-QAM under additive white Gaussian noise (AWGN), and contrasts BPSK performance with a flat Rayleigh fading reference model. The comparison is organized around energy per bit to noise power spectral density ratio, $E_b/N_0$. Closed-form reference expressions are used to generate reproducible curves. The results illustrate the trade-off between spectral efficiency and noise robustness: higher-order modulation conveys more bits per symbol but generally requires a larger $E_b/N_0$ to achieve a given BER. Rayleigh fading introduces a substantial performance penalty relative to AWGN.
+\end{abstract}
+\begin{IEEEkeywords}
+Digital modulation, BER, AWGN, Rayleigh fading, BPSK, QPSK, 16-QAM.
+\end{IEEEkeywords}
+\section{Introduction}
+Digital modulation maps information bits to symbols that are transmitted through a physical channel. The modulation order affects both spectral efficiency and error performance. BPSK and QPSK are constant-envelope schemes with robust minimum-distance properties, whereas square 16-QAM increases the number of bits per symbol at the cost of denser constellation points [1], [2].
+\section{System Model}
+The complex baseband received signal is modeled as
+\begin{equation}
+y = hx+n,
+\end{equation}
+where $x$ is the transmitted symbol, $h$ is the channel coefficient, and $n$ is circularly symmetric complex Gaussian noise. For AWGN, $h=1$. For flat Rayleigh fading, $h$ is a zero-mean complex Gaussian random variable and the receiver is assumed to have ideal channel state information for coherent detection.
+The normalized energy parameter is $\gamma_b=E_b/N_0$. For coherent BPSK in AWGN,
+\begin{equation}
+P_b=Q(\sqrt{2\gamma_b})=\frac{1}{2}\operatorname{erfc}(\sqrt{\gamma_b}).
+\end{equation}
+QPSK has the same BER as BPSK when Gray mapping and equal energy per bit are used. A commonly used high-SNR BER approximation for Gray-coded square $M$-QAM is
+\begin{equation}
+P_b \approx \frac{4}{\log_2 M}\left(1-\frac{1}{\sqrt M}\right)
+Q\left(\sqrt{\frac{3\log_2 M}{M-1}\gamma_b}\right).
+\end{equation}
+For coherent BPSK over flat Rayleigh fading with ideal channel knowledge,
+\begin{equation}
+P_b=\frac{1}{2}\left(1-\sqrt{\frac{\bar\gamma_b}{1+\bar\gamma_b}}\right).
+\end{equation}
+\section{Reference Results and Discussion}
+Fig.~\ref{fig:ber} compares analytical reference curves. The BPSK and QPSK curves overlap in AWGN under the stated assumptions. The 16-QAM approximation has a higher BER at a fixed $E_b/N_0$, reflecting its smaller minimum Euclidean distance at equal average bit energy. The Rayleigh BPSK curve decays more slowly than its AWGN counterpart because deep fades can occur even when the average SNR is high.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/ber_reference.png}
+\caption{Analytical BER reference curves versus $E_b/N_0$. The 16-QAM curve uses a standard approximation; the Rayleigh curve is for coherent BPSK.}
+\label{fig:ber}
+\end{figure}
+\section{Limitations}
+The plotted curves are analytical reference results, not measurements from a hardware testbed or a Monte Carlo experiment. The comparison assumes ideal synchronization, ideal channel estimation, Gray mapping, and coherent detection. Practical implementations may show additional losses due to phase noise, imperfect channel estimation, coding, and finite-length effects.
+\section{Conclusion}
+The comparison demonstrates that modulation selection is a trade-off between spectral efficiency and BER. BPSK/QPSK offer better noise robustness than 16-QAM at the same $E_b/N_0$, while 16-QAM carries four bits per symbol. Flat Rayleigh fading degrades BPSK performance compared with AWGN. Future work can extend the analysis to coded systems, imperfect channel estimation, and Monte Carlo validation.
+\begin{thebibliography}{00}
+\bibitem{proakis} J. G. Proakis and M. Salehi, \emph{Digital Communications}, 5th ed. New York, NY, USA: McGraw-Hill, 2008.
+\bibitem{goldsmith} A. Goldsmith, \emph{Wireless Communications}. Cambridge, U.K.: Cambridge Univ. Press, 2005.
+\bibitem{ Simon} M. K. Simon and M.-S. Alouini, \emph{Digital Communication over Fading Channels}, 2nd ed. Hoboken, NJ, USA: Wiley, 2005.
+\end{thebibliography}
+\end{document}
